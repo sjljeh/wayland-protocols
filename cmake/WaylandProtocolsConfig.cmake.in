@@ -1,0 +1,14 @@
+@PACKAGE_INIT@
+
+set_and_check(WAYLAND_PROTOCOLS_DATADIR "@PACKAGE_WAYLAND_PROTOCOLS_INSTALL_DATADIR@")
+
+include("${CMAKE_CURRENT_LIST_DIR}/WaylandProtocolsTargets.cmake")
+
+if(TARGET WaylandProtocols::WaylandProtocols)
+    set_target_properties(WaylandProtocols::WaylandProtocols PROPERTIES
+        WAYLAND_PROTOCOLS_DATADIR "${WAYLAND_PROTOCOLS_DATADIR}")
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/WaylandProtocolsHelpers.cmake")
+
+check_required_components(WaylandProtocols)
